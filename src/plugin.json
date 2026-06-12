@@ -1,0 +1,10 @@
+{
+  "publisher": "github.DevinSanders",
+  "id": "codec.ffmpeg",
+  "name": "FFmpeg Codec",
+  "version": "1.0.0",
+  "author": "Devin Sanders",
+  "description": "Universal audio decoder via system-installed FFmpeg. Handles MP3, OGG, FLAC, Opus, AAC, M4A, WMA, AC3, AIFF, AMR, and more from one install. Requires ffmpeg on PATH or side-loaded libav* libs next to the plugin.",
+  "entryDll": "FfmpegCodecPlugin.dll",
+  "isTheme": false
+}

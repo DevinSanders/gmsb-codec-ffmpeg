@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- xunit v3 ships its own test host and runs as a console app. -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Pulls the plugin under test (and FFmpeg.AutoGen.dll, which the
+         plugin ships via CopyLocalLockFileAssemblies). -->
+    <ProjectReference Include="..\src\FfmpegCodecPlugin.csproj" />
+
+    <!-- The plugin references SoundBoard.PluginApi and NAudio.Core with
+         ExcludeAssets="runtime" (the host owns the live copies), so those
+         assemblies are NOT in the plugin's output. The test host has no
+         host to defer to, so add direct references to get the runtime
+         DLLs into the test bin. -->
+    <PackageReference Include="SoundBoard.PluginApi" Version="1.0.0-beta.1" />
+    <PackageReference Include="NAudio.Core" Version="2.3.0" />
+
+    <PackageReference Include="xunit.v3" Version="3.2.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.6.0" />
+    <!-- Pinned to 7.x: FluentAssertions 8.x switched to a paid license. -->
+    <PackageReference Include="FluentAssertions" Version="7.2.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Fixtures must sit next to the test assembly so tests can open them
+         by relative path at runtime. -->
+    <None Include="fixtures\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

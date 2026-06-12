@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>FfmpegCodecPlugin</AssemblyName>
+    <RootNamespace>FfmpegCodecPlugin</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- Default for local dev builds. CI release.yml overrides via
+         `-p:Version=<tag-derived>`; PluginVersion.OfAssembly reads it
+         at runtime. Keep in sync with plugin.json for local builds. -->
+    <Version>1.0.0</Version>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <!-- FFmpeg.AutoGen is a raw P/Invoke layer; the canonical decode loop
+         is written against `AVFormatContext*` / `AVCodecContext*` / etc.,
+         so the bridge class needs unsafe blocks. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- FFmpeg native binaries are NOT bundled. The plugin probes the
+         system PATH at load time; if ffmpeg is missing the plugin's
+         Initialize logs a warning and the codec refuses to register
+         its extensions. Bundling FFmpeg's ~70 MB of native bins per
+         RID would balloon the zip beyond reason. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Host provides SoundBoard.PluginApi at runtime (PluginLoadContext defers to the default ALC), so ExcludeAssets="runtime" keeps the compile reference but strips it from the plugin's output. -->
+    <PackageReference Include="SoundBoard.PluginApi" Version="1.0.0-beta.1" ExcludeAssets="runtime" />
+
+    <!-- NAudio.Core flows in transitively through SoundBoard.PluginApi. The
+         host owns the live NAudio instance; if we shipped our own copy here
+         the WaveStream the host expects from CreateStream would be a
+         different CLR type than ours and casts would fail.
+         ExcludeAssets="runtime" keeps the compile-time reference but strips
+         NAudio.Core.dll from the publish output. -->
+    <PackageReference Include="NAudio.Core" Version="2.3.0" ExcludeAssets="runtime" />
+
+    <!-- FFmpeg.AutoGen exposes the libavcodec API as P/Invoke. Pair
+         with a system-installed ffmpeg or a side-loaded build. -->
+    <PackageReference Include="FFmpeg.AutoGen" Version="8.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="plugin.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
