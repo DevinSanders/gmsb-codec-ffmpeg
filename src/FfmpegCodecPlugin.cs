@@ -51,7 +51,7 @@ public sealed class FfmpegCodecPlugin : IAudioCodecPlugin
 
     public string Id => "codec.ffmpeg";
     public string Name => "FFmpeg Codec";
-    public string Description => "Universal audio decoder via system-installed FFmpeg. Handles MP3, OGG, FLAC, Opus, AAC, M4A, WMA, AC3, AIFF, AMR, ALAC, MKA, and more from one install. Requires ffmpeg on PATH (or side-loaded libav* libs next to the plugin).";
+    public string Description => "Universal audio decoder via system-installed FFmpeg. Handles MP3, OGG, FLAC, Opus, AAC, M4A, WMA, AC3, AIFF, AMR, ALAC, MKA, WebM, and more from one install. Requires ffmpeg on PATH (or side-loaded libav* libs next to the plugin).";
     public string Version => PluginVersion.OfAssembly(typeof(FfmpegCodecPlugin));
     public string Author => "Devin Sanders";
 
@@ -77,6 +77,7 @@ public sealed class FfmpegCodecPlugin : IAudioCodecPlugin
             ".ac3",
             ".amr",
             ".mka",   // Matroska audio
+            ".webm",  // WebM (Matroska subset, typically Opus or Vorbis)
             ".alac",  // raw ALAC (typically inside .m4a but some users keep loose)
         }
         : Array.Empty<string>();
@@ -99,7 +100,10 @@ public sealed class FfmpegCodecPlugin : IAudioCodecPlugin
             "audio/x-ms-wma",                                                // wma
             "audio/aiff", "audio/x-aiff",                                    // aiff
             "audio/ac3",                                                     // ac3
-            "audio/amr",                                                     // amr
+            "audio/eac3",                                                    // E-AC-3 / Dolby Digital Plus
+            "audio/amr", "audio/3gpp",                                       // amr (3GPP is the standard container)
+            "audio/matroska", "audio/x-matroska",                            // mka (and webm — same container family)
+            "audio/webm",                                                    // webm audio
         }
         : Array.Empty<string>();
 

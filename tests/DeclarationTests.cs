@@ -76,7 +76,7 @@ public sealed class DeclarationTests : IClassFixture<FfmpegProbeFixture>
         {
             ".mp3", ".ogg", ".oga", ".flac", ".opus",
             ".aac", ".m4a", ".m4b", ".mp4", ".wma",
-            ".aiff", ".aif", ".ac3", ".amr", ".mka", ".alac",
+            ".aiff", ".aif", ".ac3", ".amr", ".mka", ".webm", ".alac",
         });
 
         // .wav is deliberately left to the host's built-in WaveFileReader.
@@ -96,7 +96,10 @@ public sealed class DeclarationTests : IClassFixture<FfmpegProbeFixture>
         _fx.Plugin.SupportedContentTypes.Should().Contain(new[]
         {
             "audio/mpeg", "audio/ogg", "audio/flac", "audio/opus",
-            "audio/aac", "audio/x-ms-wma", "audio/ac3", "audio/amr",
+            "audio/aac", "audio/mp4", "audio/x-ms-wma",
+            "audio/ac3", "audio/eac3",
+            "audio/amr", "audio/3gpp",
+            "audio/matroska", "audio/x-matroska", "audio/webm",
         });
     }
 }

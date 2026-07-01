@@ -17,8 +17,8 @@ namespace FfmpegCodecPlugin.Tests;
 /// (the gyan "essentials" static build ships <c>ffmpeg.exe</c> but no shared
 /// <c>av*.dll</c>, so a box can have the CLI yet still probe as unavailable).
 /// Tests consult <see cref="Available"/> and call <c>Assert.Skip</c> when it's
-/// false rather than failing — mirroring CLAUDE.md's note that these cases are
-/// no-ops on a runner without the libs.</para>
+/// false rather than failing — these cases are no-ops on a runner without
+/// the libs, not regressions.</para>
 /// </summary>
 public sealed class FfmpegProbeFixture : IDisposable
 {
