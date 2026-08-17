@@ -37,7 +37,7 @@
 
     <!-- FFmpeg.AutoGen exposes the libavcodec API as P/Invoke. Pair
          with a system-installed ffmpeg or a side-loaded build. -->
-    <PackageReference Include="FFmpeg.AutoGen" Version="8.1.0" />
+    <PackageReference Include="FFmpeg.AutoGen" Version="9.0.1.1" />
   </ItemGroup>
 
   <ItemGroup>
